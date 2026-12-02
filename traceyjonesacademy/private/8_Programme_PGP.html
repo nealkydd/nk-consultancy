@@ -980,6 +980,19 @@ body.tj-lock{overflow:hidden}
   .ab-journey .gold-italic{max-width:500px}
 }
 
+/* 2 Dec (Neal): Home, trusted space. A lighter-blue duotone of the sand texture (not the deepest navy); the line becomes the section headline. */
+.trusted{background:#5d708c}
+.trusted .bg-sand-blue{opacity:1}
+.trusted .trusted-title{position:relative;font:400 44px/1.25 var(--serif);color:var(--white);max-width:920px;margin:0 auto 26px}
+.trusted .trusted-body{color:rgba(255,255,255,.93)}
+@media (max-width:700px){.trusted .trusted-title{font-size:29px;margin-bottom:20px}}
+
+/* 2 Dec (Neal): Leading Self photo. Opens wide on the whole landscape, holds, then a slow, smooth zoom in on Tracey. */
+.leading .bg-mountain{transform-origin:68% 40%}
+.motion .leading .bg-mountain{opacity:0;transform:scale(1)}
+.motion .leading.in .bg-mountain{opacity:1;transform:scale(1.3);transition:opacity 1.6s var(--ease-soft),transform 7s cubic-bezier(.45,0,.25,1) 1.6s}
+@media (max-width:1100px){.leading .bg-mountain{transform-origin:72% 38%}.motion .leading.in .bg-mountain{transform:scale(1.22)}}
+
 </style>
 <meta name="description" content="The PGP is an online development programme designed to help individuals and teams build greater self-awareness, emotional intelligence, resilience and self-leadership.">
 <style>
@@ -1120,7 +1133,7 @@ addEventListener('scroll',()=>{const c=document.querySelector('.scroll-cue'); if
     })(t0);
   }
   /* 27 Nov (Neal): anything still below the fold when its section arrives waits until it is itself on screen */
-  const ANIM = '.r, .r-rule, .rise, .big-h, .w-hero-title, .w-tiles li, .panel, .band-line';
+  const ANIM = '.r, .r-rule, .rise, .big-h, .w-hero-title, .w-tiles li, .panel, .band-line, .hc-art';
   const eio = new IntersectionObserver(entries => {
     let k = 0;
     entries.filter(e => e.isIntersecting).forEach(e => {
