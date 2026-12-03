@@ -709,7 +709,7 @@ if(h===H){try{localStorage.setItem('tja-ok',H)}catch(_){}r.classList.remove('tja
     <a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#leadership" data-nav="lead">Leadership &amp;<br>team development</a>
     <a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#work" data-nav="coach">Transformational<br>coaching</a>
     <a href="7_Digital_Learning_PGP.html" data-nav="dl">Digital<br>learning</a>
-    <a href="#" data-nav="ss">Success<br>stories</a>
+    <a href="9_Success_Stories.html" data-nav="ss">Success<br>stories</a>
     <a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#about" data-nav="about">About</a>
     <a href="#" data-nav="pod">Podcast</a>
     <a href="4_Tracey_Jones_Contact.html" data-nav="contact">Contact</a>
@@ -752,7 +752,7 @@ if(h===H){try{localStorage.setItem('tja-ok',H)}catch(_){}r.classList.remove('tja
   </div>
   <nav class="f-col" aria-label="Explore"><p>EXPLORE</p><span class="f-div"></span><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#about">About Tracey</a><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#work">Work with Tracey</a><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#coaching">Transformational Coaching</a><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#leadership">Leadership &amp; Team Development</a><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#transition">Transition Support</a></nav>
   <nav class="f-col" aria-label="Specialist support"><p>SPECIALIST SUPPORT</p><span class="f-div"></span><a href="3_Tracey_Jones_Specialist_Support.html">Specialist Overview</a><a href="6_Specialist_UHNW.html">UHNW Individuals &amp; Families</a><a href="6_Specialist_Sport.html">Sport &amp; Elite Athletes</a><a href="6_Specialist_Politics.html">Politics &amp; Public Office</a><a href="6_Specialist_Military.html">Military &amp; Veterans</a><a href="6_Specialist_Maritime.html">Maritime &amp; Yacht Crew</a><a href="6_Specialist_Entertainment.html">Entertainment</a></nav>
-  <nav class="f-col" aria-label="Learning and insights"><p>LEARNING &amp; INSIGHTS</p><span class="f-div"></span><a href="7_Digital_Learning_PGP.html">Digital Learning</a><a href="8_Programme_PGP.html">Personal Growth Programme</a><a href="#">Success Stories</a><a href="#">Case Studies</a><a href="#">Podcast</a></nav>
+  <nav class="f-col" aria-label="Learning and insights"><p>LEARNING &amp; INSIGHTS</p><span class="f-div"></span><a href="7_Digital_Learning_PGP.html">Digital Learning</a><a href="8_Programme_PGP.html">Personal Growth Programme</a><a href="9_Success_Stories.html">Success Stories</a><a href="9_Success_Stories.html#case-studies">Case Studies</a><a href="#">Podcast</a></nav>
   <nav class="f-col" aria-label="Support and contact"><p>SUPPORT &amp; CONTACT</p><span class="f-div"></span><a href="4_Tracey_Jones_Contact.html">Book a Conversation</a><a href="#">Login / My Account</a><a href="#">My Courses</a><a href="#">Basket / Checkout</a><a href="#">Terms · Privacy · Cookies</a><a href="#">Refunds · Complaints</a></nav>
   <div class="f-base"><span>Tracey Jones Academy</span><span>Contact details and social links to be confirmed</span></div>
 </footer>
@@ -809,10 +809,14 @@ addEventListener('scroll',()=>{const c=document.querySelector('.scroll-cue'); if
     const lim = innerHeight * 0.88;
     sec.querySelectorAll(ANIM).forEach(el => { if (el.getBoundingClientRect().top > lim) { el.classList.add('hold'); eio.observe(el); } });
   }
+  /* 3 Dec: a very tall section (stacked cards on a phone) can never show a quarter of itself on screen,
+     so it arrives once it fills about a third of the screen; shorter sections still wait for a quarter */
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
+    const need = Math.min(0.25, innerHeight * 0.35 / Math.max(1, e.boundingClientRect.height));
+    if (e.intersectionRatio < need - 0.001) return;
     e.target.classList.add('in'); io.unobserve(e.target); hold(e.target);
-  }), { threshold: 0.25 });
+  }), { threshold: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.13, 0.16, 0.2, 0.25] });
   /* 27 Nov: each figure counts up when it is itself fully on screen (the section can arrive while the figures are still below the fold) */
   const cio = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target); setTimeout(() => count(e.target), 300);
