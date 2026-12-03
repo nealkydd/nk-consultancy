@@ -47,7 +47,8 @@ a{color:inherit;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;font:700 13px/1 var(--sans);letter-spacing:.12em;padding:17px 28px;border-radius:8px;height:48px;white-space:nowrap;transition:filter .3s,transform .3s}
 .btn:hover{filter:brightness(1.06)} .btn:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
 .btn-gold{background:var(--plan-gold);color:var(--plan-navy)}
-.btn-gold-bright{background:var(--gold-bright);color:var(--navy-deep)}
+/* 3 Dec (Neal): every gold button uses the one brand gold */
+.btn-gold-bright{background:var(--plan-gold);color:var(--plan-navy)}
 .btn-outline-light{border:1px solid var(--pearl);color:var(--pearl);background:transparent}
 .btn-small{height:32px;padding:9px 11px}
 .btn-large{height:59px;padding:20px 40px;font-size:16px}
@@ -499,7 +500,7 @@ html.motion body.go .ss-band p{opacity:1;transition:opacity 1.2s var(--ease) 1.2
 .ss-case{background:#24344d;border:1px solid rgba(255,255,255,.08);border-top:3px solid var(--plan-gold);border-radius:4px;padding:36px 40px 38px;margin-top:32px}
 .ss-case-alt{background:#2f4362}
 .ss-cases .ss-sub+.ss-case{margin-top:44px}
-.ss-sector{font:400 15px/1.4 var(--serif);letter-spacing:.06em;color:var(--pearl)}
+.ss-sector{font:400 15px/1.4 var(--serif);letter-spacing:.06em;color:var(--plan-gold)}
 .ss-case h3{font:400 23px/1.45 var(--serif);color:var(--white);margin:12px 0 28px}
 .ss-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
 .ss-cols p{font:400 15px/1.65 var(--sans);color:rgba(255,255,255,.9)}
@@ -537,6 +538,22 @@ html.motion body.go .ss-band p{opacity:1;transition:opacity 1.2s var(--ease) 1.2
 }
 /* 3 Dec (Neal): the top line of each of the four short testimonials in bold */
 .ss-short .ss-card blockquote>p:first-child::first-line{font-weight:700}
+/* 3 Dec (Neal): the line under "Trusted at the highest levels" larger (16 → 22px; 19px on phones) */
+.ss-voices .ss-sub{font-size:22px;line-height:1.45}
+@media (max-width:760px){.ss-voices .ss-sub{font-size:19px}}
+/* hero opening approved and frozen 3 Dec (Neal). Visitors who ask their device for reduced motion get the finished frame instead
+   (reveal.js puts .motion on <body>
+<div id="tja-gate" hidden><form><span class="n">Tracey Jones</span><span class="a">ACADEMY</span><p>Private website preview.<br>Please enter the password to continue.</p><input type="password" autocomplete="current-password" aria-label="Password" autofocus><button type="submit">ENTER&nbsp;&nbsp;›</button><span class="e" role="alert"></span></form></div>
+<script>(function(){var H='3f7b96ba5d6534c0988ff0a1c54154f5e1a60609a681a23f1ab6c8cfee52af0e',r=document.documentElement,g=document.getElementById('tja-gate');if(!r.classList.contains('tja-locked')){g.remove();return}g.hidden=false;
+var f=g.querySelector('form'),i=g.querySelector('input'),e=g.querySelector('.e');
+f.addEventListener('submit',async function(ev){ev.preventDefault();var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value));var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
+if(h===H){try{localStorage.setItem('tja-ok',H)}catch(_){}r.classList.remove('tja-locked');g.remove();setTimeout(function(){window.dispatchEvent(new Event('tja-unlock'));var rp=document.querySelector('.replay');if(rp)rp.click();},60);}else{e.textContent='That password is not right. Please try again.';i.value='';i.focus();}});})();</script> for everyone, which left "change" stuck at 8%); the animation itself is untouched. */
+@media (prefers-reduced-motion: reduce){
+  .ss-hero-title .w>span,.ss-hero-title .ch{opacity:1!important;transform:none!important;animation:none!important}
+  .ss-hero-scene{transform:none!important}
+  .ss-hero-sun{opacity:.7!important}
+  .ss-hero-light{opacity:.15!important;animation:none!important}
+}
 
 </style>
 <style>
@@ -760,10 +777,11 @@ body.tj-lock{overflow:hidden}
 @media (max-width:700px){.trusted .trusted-title{font-size:29px;margin-bottom:20px}}
 
 /* 2 Dec (Neal): Leading Self photo. Opens wide on the whole landscape, holds, then a slow, smooth zoom in on Tracey. */
-.leading .bg-mountain{transform-origin:68% 40%}
+/* 3 Dec (Neal): from the wide shot to a medium close-up of Tracey (not too close) */
+.leading .bg-mountain{transform-origin:70% 30%}
 .motion .leading .bg-mountain{opacity:0;transform:scale(1)}
-.motion .leading.in .bg-mountain{opacity:1;transform:scale(1.3);transition:opacity 1.6s var(--ease-soft),transform 7s cubic-bezier(.45,0,.25,1) 1.6s}
-@media (max-width:1100px){.leading .bg-mountain{transform-origin:72% 38%}.motion .leading.in .bg-mountain{transform:scale(1.22)}}
+.motion .leading.in .bg-mountain{opacity:1;transform:scale(1.8);transition:opacity 1.6s var(--ease-soft),transform 8s cubic-bezier(.45,0,.25,1) 1.6s}
+@media (max-width:1100px){.leading .bg-mountain{transform-origin:72% 32%}.motion .leading.in .bg-mountain{transform:scale(1.5)}}
 
 </style>
 <!-- seo:start -->
@@ -779,11 +797,6 @@ body.tj-lock{overflow:hidden}
 <!-- seo:end -->
 </head>
 <body>
-<div id="tja-gate" hidden><form><span class="n">Tracey Jones</span><span class="a">ACADEMY</span><p>Private website preview.<br>Please enter the password to continue.</p><input type="password" autocomplete="current-password" aria-label="Password" autofocus><button type="submit">ENTER&nbsp;&nbsp;›</button><span class="e" role="alert"></span></form></div>
-<script>(function(){var H='3f7b96ba5d6534c0988ff0a1c54154f5e1a60609a681a23f1ab6c8cfee52af0e',r=document.documentElement,g=document.getElementById('tja-gate');if(!r.classList.contains('tja-locked')){g.remove();return}g.hidden=false;
-var f=g.querySelector('form'),i=g.querySelector('input'),e=g.querySelector('.e');
-f.addEventListener('submit',async function(ev){ev.preventDefault();var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(i.value));var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
-if(h===H){try{localStorage.setItem('tja-ok',H)}catch(_){}r.classList.remove('tja-locked');g.remove();setTimeout(function(){window.dispatchEvent(new Event('tja-unlock'));var rp=document.querySelector('.replay');if(rp)rp.click();},60);}else{e.textContent='That password is not right. Please try again.';i.value='';i.focus();}});})();</script>
 
 <header class="site-header" id="top">
   <a class="brand" href="1_Tracey_Jones_Home.html" aria-label="Tracey Jones Academy, home">
