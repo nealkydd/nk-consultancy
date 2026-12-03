@@ -697,6 +697,39 @@ html.motion .sx-hero:not(.sx-anim) .sx-img,html.motion .sx-hero:not(.sx-anim) .s
 .fx-wipe .sx-shade{background:linear-gradient(90deg,rgba(31,42,60,.56),rgba(31,42,60,.28) 55%,rgba(31,42,60,.25)),linear-gradient(0deg,rgba(31,42,60,.50),rgba(31,42,60,.10) 65%)}
 .fx-wipe .sx-img{background-color:var(--plan-navy)}
 
+/* ==========================================================================================================
+   3 Dec (Neal): HERO FRAME LOCK, tablet and desktop. A page hero must never show more or less than its approved
+   1280-wide Figma frame, and its words must never re-wrap or move within that frame. From 761px up each hero is a
+   fixed-ratio box that scales with the page width; photo, shade and words are placed in proportion to that box.
+   Words keep their desktop size from 1280px up and scale down with the box below 1280 (min(desktop px, same share
+   of the width)), so every line breaks exactly where it does in Figma. Phones (760px and below) keep their own layout.
+   UHNW is excluded on purpose (Neal: do nothing more on UHNW). Sport (fx-wipe) already follows its photo's ratio on
+   desktop; the same lock now also covers tablets. Migration note: plain CSS only (aspect-ratio, %, min()), no JS.
+   ========================================================================================================== */
+@media (min-width:761px){
+  .sx-hero.fx-spot,.sx-hero.fx-tide,.sx-hero.fx-blinds,.sx-hero.fx-aisle,.sx-hero.fx-iris.sx-right{
+    height:auto;min-height:0;max-height:none;aspect-ratio:1280/639}
+  .sx-hero.fx-spot .sx-copy,.sx-hero.fx-tide .sx-copy,.sx-hero.fx-blinds .sx-copy,.sx-hero.fx-aisle .sx-copy{
+    padding:0 min(120px,9.375vw);max-width:min(820px,64.06vw);gap:min(22px,1.72vw)}
+  .sx-hero.fx-iris.sx-right .sx-copy{padding:0 min(120px,9.375vw) 0 0;max-width:min(740px,57.81vw);gap:min(22px,1.72vw)}
+  .sx-hero.fx-spot .sx-title,.sx-hero.fx-tide .sx-title,.sx-hero.fx-blinds .sx-title,.sx-hero.fx-aisle .sx-title,.sx-hero.fx-iris.sx-right .sx-title{
+    font-size:min(52px,4.0625vw);white-space:normal}
+  .sx-hero.fx-spot .sx-sub,.sx-hero.fx-tide .sx-sub,.sx-hero.fx-blinds .sx-sub,.sx-hero.fx-aisle .sx-sub,.sx-hero.fx-iris.sx-right .sx-sub{
+    font-size:min(20px,1.5625vw);max-width:min(620px,48.44vw)}
+  .sx-hero.fx-spot .sx-back,.sx-hero.fx-tide .sx-back,.sx-hero.fx-blinds .sx-back,.sx-hero.fx-aisle .sx-back{left:min(120px,9.375vw);bottom:min(34px,2.656vw)}
+  .sx-hero.fx-iris.sx-right .sx-back{left:auto;right:min(120px,9.375vw);bottom:min(34px,2.656vw)}
+}
+/* Sport: below 1280 the whole hero scales as one frame (same proportions as at 1280); 1280 and up unchanged */
+@media (min-width:761px) and (max-width:1279px){
+  .fx-wipe{height:auto;aspect-ratio:1672/941;min-height:0;max-height:none}
+  .fx-wipe .sx-img{inset:0}
+  .fx-wipe .sx-copy{padding:6.2vw 9.375vw 6.43vw;gap:1.5625vw}
+  .fx-wipe .sx-title{font-size:3.75vw;max-width:70.31vw}
+  .fx-wipe .sx-sub{font-size:1.5625vw;max-width:39.06vw}
+  .fx-wipe .sx-back{top:2.2vw;bottom:auto;left:auto;right:9.375vw}
+}
+
+
 </style>
 <style>
 /* Digital learning · Personal Growth Programme (27 Nov 2026). Builds on sector.css. */
@@ -1052,6 +1085,18 @@ body.tj-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.dl-hero.is-entering .dl-hero-photo,.dl-hero.is-entering .dl-hero-copy{animation:none}}
 
 .dl-join-context[hidden]{display:none}
+
+/* 3 Dec (Neal): HERO FRAME LOCK for the Digital learning family (Digital learning, PGP, Maritime PGP, PAL), from 861px up
+   (their own phone layout starts at 860px). The hero is a fixed 1280:620 box (the approved Figma frame) that scales with
+   the page width, so the photo never re-crops; the words keep their desktop size from 1280px up and scale with the box
+   below it, so they never re-wrap or move within the frame. Plain CSS (aspect-ratio + min()). */
+@media (min-width:861px){
+  .dl-hero{height:auto;aspect-ratio:1280/620}
+  .dl-hero-copy{top:min(55px,4.297vw);width:min(430px,33.59vw);padding:min(42px,3.281vw) min(20px,1.5625vw) min(42px,3.281vw) min(40px,3.125vw);gap:min(26px,2.031vw)}
+  .dl-hero h1{font-size:min(40px,3.125vw)}
+  .dl-climber .dl-hero-copy{width:min(500px,39.06vw);padding-left:min(80px,6.25vw);top:min(75px,5.859vw)}
+}
+
 
 </style>
 <!-- seo:start -->
