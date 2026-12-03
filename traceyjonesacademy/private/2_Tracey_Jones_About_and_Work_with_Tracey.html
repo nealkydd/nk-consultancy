@@ -441,7 +441,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 60px)}
 .w-goals .w-goals-land{position:absolute;inset:0;object-fit:cover;object-position:78% 50%;width:100%;height:100%;transform-origin:79% 58%}
 .w-goals .w-goals-hiker{position:absolute;inset:0;object-fit:cover;object-position:78% 50%;width:100%;height:100%}
 /* wider horizons: she stays still; the landscape behind her starts close and widens out as the band rises through the screen (--w 0 → 1) */
-.motion .w-goals .w-goals-land{transform:scale(calc(1 + (1 - var(--w)) * .32))}
+.motion .w-goals .w-goals-land{transform:scale(calc(1 + (1 - var(--w)) * .45));transition:transform .9s cubic-bezier(.25,.6,.3,1);will-change:transform}
 /* simple heading motion: words rise in turn from behind a mask */
 .rise .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
 .rise .w>span{display:inline-block}
@@ -527,7 +527,7 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 60px)}
   .w-hero::after{width:100%}
   .w-hero-photo{display:none}
   /* mobile: the same idea, gentler */
-  .motion .w-goals .w-goals-land{transform:scale(calc(1 + (1 - var(--w)) * .15))}
+  .motion .w-goals .w-goals-land{transform:scale(calc(1 + (1 - var(--w)) * .22))}
   .w-subnav{gap:18px;overflow-x:auto;justify-content:flex-start}
   .w-focus,.w-themes,.w-why,.w-trans,.w-pat{padding:72px 32px}
   .w-tiles,.w-tiles-3,.w-pat-cols{grid-template-columns:1fr}.w-pat-cols::before{display:none}
@@ -1365,8 +1365,9 @@ if(h===H){try{localStorage.setItem('tja-ok',H)}catch(_){}r.classList.remove('tja
     ticking = false; const vh = innerHeight;
     widen.forEach(b => {
       const r = b.getBoundingClientRect();
-      const w = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.85)));
-      b.style.setProperty('--w', (1 - Math.pow(1 - w, 2)).toFixed(4));
+      /* 3 Dec (Neal): slower and deeper: runs from the moment the band enters until half of it has passed the top, eased in and out */
+      const w = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height * 0.5)));
+      b.style.setProperty('--w', (w * w * (3 - 2 * w)).toFixed(4));
     });
     panos.forEach(b => {
       const next = b.nextElementSibling; if (!next) return;

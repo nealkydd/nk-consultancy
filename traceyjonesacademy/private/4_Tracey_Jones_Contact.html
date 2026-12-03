@@ -874,8 +874,9 @@ addEventListener('scroll',()=>{const c=document.querySelector('.scroll-cue'); if
     ticking = false; const vh = innerHeight;
     widen.forEach(b => {
       const r = b.getBoundingClientRect();
-      const w = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.85)));
-      b.style.setProperty('--w', (1 - Math.pow(1 - w, 2)).toFixed(4));
+      /* 3 Dec (Neal): slower and deeper: runs from the moment the band enters until half of it has passed the top, eased in and out */
+      const w = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height * 0.5)));
+      b.style.setProperty('--w', (w * w * (3 - 2 * w)).toFixed(4));
     });
     panos.forEach(b => {
       const next = b.nextElementSibling; if (!next) return;
