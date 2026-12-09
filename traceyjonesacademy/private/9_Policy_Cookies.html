@@ -753,6 +753,17 @@ body.tj-lock{overflow:hidden}
 /* pop-up link rows on phones: the link drops under its label instead of running off the edge (9 Dec 2026) */
 @media (max-width:600px){.tj-email{flex-wrap:wrap;gap:6px 14px}.tj-email a{white-space:normal;line-height:1.5}}
 
+/* WHAT I OFFER: four boxes under the home page's opening picture (9 Dec 2026) */
+.offer{position:relative;z-index:2;background:var(--pearl);padding:44px 6% 48px;text-align:center;border-top:3px solid var(--plan-gold)}
+.offer-eyebrow{color:var(--gold-deep);margin:0 0 22px}
+.offer-boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1180px;margin:0 auto}
+.offer-box{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--white,#fff);border:1px solid #d9cfb2;border-top:3px solid var(--plan-gold);padding:22px 24px;color:var(--plan-navy);text-decoration:none;font:400 21px/1.3 var(--serif);text-align:left;transition:background .25s,color .25s,border-color .25s}
+.offer-box i{font:400 26px/1 var(--sans);font-style:normal;color:var(--plan-gold);transition:transform .25s}
+.offer-box:hover,.offer-box:focus-visible{background:var(--plan-navy);color:#fff;border-color:var(--plan-navy)}
+.offer-box:hover i,.offer-box:focus-visible i{transform:translateX(4px)}
+@media (max-width:900px){.offer-boxes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.offer-box{font-size:19px;padding:18px}}
+@media (max-width:480px){.offer{padding:32px 20px 36px}.offer-boxes{grid-template-columns:1fr;gap:10px}}
+
 </style>
 <!-- seo:start -->
 <meta name="description" content="Cookie Policy for Tracey Jones Academy, part of Chrysalis Mindset Coaching Ltd.">
