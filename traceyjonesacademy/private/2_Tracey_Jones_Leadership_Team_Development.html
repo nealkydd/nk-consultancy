@@ -1039,6 +1039,11 @@ body.tj-lock{overflow:hidden}
 /* 9 Dec 2026 (Neal): footer "ACADEMY" in white with the same wide spacing as the header, tucked up under the script name */
 .site-footer .f-academy{color:var(--pearl)!important;font:700 13px/1.4 var(--sans);letter-spacing:.5em;margin:6px 0 22px}
 
+/* 9 Dec 2026: trimmed footer, three columns (Explore · Your account · Policies) and company details on the base line */
+@media (min-width:1101px){.site-footer{grid-template-columns:300px repeat(3,1fr)}}
+.f-base a{color:#b2bac7}.f-base a:hover{color:var(--gold-bright)}
+@media (max-width:900px){.f-base{flex-direction:column;gap:8px}}
+
 </style>
 <!-- seo:start -->
 <meta name="description" content="Leadership and team development with Tracey Jones: human connection, self-leadership and high-performance teams.">
@@ -1219,11 +1224,10 @@ if(h===H){try{localStorage.setItem('tja-ok',H)}catch(_){}r.classList.remove('tja
     <span class="f-div"></span>
     <p class="f-tag">ABOUT · WORK · LEARN</p>
   </div>
-  <nav class="f-col" aria-label="Explore"><p>EXPLORE</p><span class="f-div"></span><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#about">About Tracey</a><a href="2_Tracey_Jones_Transformational_Coaching.html#work">Work with Tracey</a><a href="2_Tracey_Jones_Transformational_Coaching.html#coaching">Transformational Coaching</a><a href="2_Tracey_Jones_Transformational_Coaching.html#transition">Transition Support</a><a href="#leadership">Leadership &amp; Team Development</a></nav>
-  <nav class="f-col" aria-label="Specialist support"><p>SPECIALIST SUPPORT</p><span class="f-div"></span><a href="3_Tracey_Jones_Specialist_Support.html">Specialist Overview</a><a href="6_Specialist_UHNW.html">UHNW Individuals &amp; Families</a><a href="6_Specialist_Sport.html">Sport &amp; Elite Athletes</a><a href="6_Specialist_Politics.html">Politics &amp; Public Office</a><a href="6_Specialist_Military.html">Military &amp; Veterans</a><a href="6_Specialist_Maritime.html">Maritime &amp; Yacht Crew</a><a href="6_Specialist_Entertainment.html">Entertainment</a></nav>
-  <nav class="f-col" aria-label="Learning and insights"><p>LEARNING &amp; INSIGHTS</p><span class="f-div"></span><a href="7_Digital_Learning_PGP.html">Digital Learning</a><a href="8_Programme_PGP.html">Personal Growth Programme</a><a href="9_Success_Stories.html">Success Stories</a><a href="9_Success_Stories.html#case-studies">Case Studies</a><a href="#">Podcast</a></nav>
-  <nav class="f-col" aria-label="Support and contact"><p>SUPPORT &amp; CONTACT</p><span class="f-div"></span><a href="4_Tracey_Jones_Contact.html">Book a Conversation</a><a href="#">Login / My Account</a><a href="#">My Courses</a><a href="#">Basket / Checkout</a><a href="#">Terms · Privacy · Cookies</a><a href="#">Refunds · Complaints</a></nav>
-  <div class="f-base"><span>Tracey Jones Academy</span><span>Contact details and social links to be confirmed</span></div>
+  <nav class="f-col" aria-label="Explore"><p>EXPLORE</p><span class="f-div"></span><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html">About Tracey</a><a href="2_Tracey_Jones_Transformational_Coaching.html">Transformational Coaching</a><a href="2_Tracey_Jones_Leadership_Team_Development.html">Leadership &amp; Team Development</a><a href="3_Tracey_Jones_Specialist_Support.html">Specialist Support</a><a href="7_Digital_Learning_PGP.html">Digital Learning</a><a href="9_Success_Stories.html">Success Stories</a></nav>
+  <nav class="f-col" aria-label="Your account"><p>YOUR ACCOUNT</p><span class="f-div"></span><a href="4_Tracey_Jones_Contact.html">Book a Conversation</a><a href="#">Login / My Account</a><a href="#">My Courses</a></nav>
+  <nav class="f-col" aria-label="Policies"><p>POLICIES</p><span class="f-div"></span><a href="https://traceyjones.academy/terms-and-conditions/">Terms</a><a href="https://traceyjones.academy/privacy-policy/">Privacy</a><a href="https://traceyjones.academy/cookie-policy/">Cookies</a><a href="https://traceyjones.academy/refund-policy/">Refunds</a><a href="https://traceyjones.academy/complaints-procedure-policy/">Complaints</a></nav>
+  <div class="f-base"><span>© Chrysalis Mindset Coaching Ltd · Company 10212871 · VAT GB345770679</span><a href="mailto:support@traceyjones.academy">support@traceyjones.academy</a></div>
 </footer>
 <button class="replay" type="button" aria-label="Replay the opening">Replay opening</button>
 <script>
