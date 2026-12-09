@@ -846,7 +846,7 @@ addEventListener('scroll',()=>{const c=document.querySelector('.scroll-cue'); if
   function hold(sec) {
     if (reduce) return;
     const lim = innerHeight * 0.88;
-    sec.querySelectorAll(ANIM).forEach(el => { if (el.getBoundingClientRect().top > lim) { el.classList.add('hold'); eio.observe(el); } });
+    sec.querySelectorAll(ANIM).forEach(el => { if (el.getBoundingClientRect().top > lim && !el.closest('[data-nohold]')) { el.classList.add('hold'); eio.observe(el); } });
   }
   /* 3 Dec: a very tall section (stacked cards on a phone) can never show a quarter of itself on screen,
      so it arrives once it fills about a third of the screen; shorter sections still wait for a quarter */

@@ -780,17 +780,19 @@ section[id]{scroll-margin-top:calc(var(--header-h) + 60px)}
 @media (min-width:761px){
   .about-hero{height:auto;min-height:0;max-height:none;aspect-ratio:1280/639}
   .ah-scene{position:absolute;left:auto;right:-7%;top:0;width:auto;height:100%}
-  .ah-copy{left:min(84px,6.5625vw);top:50%;bottom:auto;transform:translateY(-54%);width:min(440px,34.375vw)}
-  .ah-copy .eyebrow{margin-bottom:min(30px,2.34vw)}
-  .ah-title{font-size:min(46px,3.594vw);margin-bottom:min(28px,2.19vw);white-space:nowrap}
+  .ah-copy{left:6.5625vw;top:50%;bottom:auto;transform:translateY(-54%);width:34.375vw}
+  .ah-copy .eyebrow{margin-bottom:2.34vw}
+  .ah-title{font-size:3.594vw;margin-bottom:2.19vw;white-space:nowrap}
   /* the headline's four lines are fixed: Everything / changes when / you learn to lead / yourself first.
      It may sit further from the cars on some screens, but it never re-wraps and never ends a line on "you". */
-  .ah-copy .rule{margin-bottom:min(24px,1.875vw)}
-  .ah-sub{font-size:min(20px,1.5625vw)}
+  .ah-copy .rule{margin-bottom:1.875vw}
+  .ah-sub{font-size:1.5625vw}
   .ah-sign{display:flex}
-  .ah-sign img{width:min(250px,19.53vw)}
-  .ah-sign p{font-size:min(15px,1.17vw)}
+  .ah-sign img{width:19.53vw}
+  .ah-sign p{font-size:1.17vw}
 }
+/* 9 Dec (Neal): above 1280 the eyebrow grows with the stage too */
+@media (min-width:1281px){.about-hero .eyebrow{font-size:1.016vw}}
 </style>
 <style>
 /* Shared site UI · 24 Nov 2026: neater header button, "coming soon" links, booking + log-in pop-ups */
@@ -1260,7 +1262,7 @@ if(h===H){try{localStorage.setItem('tja-ok',H)}catch(_){}r.classList.remove('tja
   function hold(sec) {
     if (reduce) return;
     const lim = innerHeight * 0.88;
-    sec.querySelectorAll(ANIM).forEach(el => { if (el.getBoundingClientRect().top > lim) { el.classList.add('hold'); eio.observe(el); } });
+    sec.querySelectorAll(ANIM).forEach(el => { if (el.getBoundingClientRect().top > lim && !el.closest('[data-nohold]')) { el.classList.add('hold'); eio.observe(el); } });
   }
   /* 3 Dec: a very tall section (stacked cards on a phone) can never show a quarter of itself on screen,
      so it arrives once it fills about a third of the screen; shorter sections still wait for a quarter */

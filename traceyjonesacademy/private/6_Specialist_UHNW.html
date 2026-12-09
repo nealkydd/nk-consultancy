@@ -721,17 +721,17 @@ html.motion .sx-hero:not(.sx-anim) .sx-img,html.motion .sx-hero:not(.sx-anim) .s
   .sx-hero.fx-spot,.sx-hero.fx-tide,.sx-hero.fx-blinds,.sx-hero.fx-aisle,.sx-hero.fx-iris.sx-right{
     height:auto;min-height:0;max-height:none;aspect-ratio:1280/639}
   .sx-hero.fx-spot .sx-copy,.sx-hero.fx-tide .sx-copy,.sx-hero.fx-blinds .sx-copy,.sx-hero.fx-aisle .sx-copy{
-    padding:0 min(120px,9.375vw);max-width:min(820px,64.06vw);gap:min(22px,1.72vw)}
-  .sx-hero.fx-iris.sx-right .sx-copy{padding:0 min(120px,9.375vw) 0 0;max-width:min(740px,57.81vw);gap:min(22px,1.72vw)}
+    padding:0 9.375vw;max-width:64.06vw;gap:1.72vw}
+  .sx-hero.fx-iris.sx-right .sx-copy{padding:0 9.375vw 0 0;max-width:57.81vw;gap:1.72vw}
   .sx-hero.fx-spot .sx-title,.sx-hero.fx-tide .sx-title,.sx-hero.fx-blinds .sx-title,.sx-hero.fx-aisle .sx-title,.sx-hero.fx-iris.sx-right .sx-title{
-    font-size:min(52px,4.0625vw);white-space:normal}
+    font-size:4.0625vw;white-space:normal}
   .sx-hero.fx-spot .sx-sub,.sx-hero.fx-tide .sx-sub,.sx-hero.fx-blinds .sx-sub,.sx-hero.fx-aisle .sx-sub,.sx-hero.fx-iris.sx-right .sx-sub{
-    font-size:min(20px,1.5625vw);max-width:min(620px,48.44vw)}
-  .sx-hero.fx-spot .sx-back,.sx-hero.fx-tide .sx-back,.sx-hero.fx-blinds .sx-back,.sx-hero.fx-aisle .sx-back{left:min(120px,9.375vw);bottom:min(34px,2.656vw)}
-  .sx-hero.fx-iris.sx-right .sx-back{left:auto;right:min(120px,9.375vw);bottom:min(34px,2.656vw)}
+    font-size:1.5625vw;max-width:48.44vw}
+  .sx-hero.fx-spot .sx-back,.sx-hero.fx-tide .sx-back,.sx-hero.fx-blinds .sx-back,.sx-hero.fx-aisle .sx-back{left:9.375vw;bottom:2.656vw}
+  .sx-hero.fx-iris.sx-right .sx-back{left:auto;right:9.375vw;bottom:2.656vw}
 }
 /* Sport: below 1280 the whole hero scales as one frame (same proportions as at 1280); 1280 and up unchanged */
-@media (min-width:761px) and (max-width:1279px){
+@media (min-width:761px){  /* 9 Dec (Neal): now at every width from 761, so Sport also grows in proportion above 1280 */
   .fx-wipe{height:auto;aspect-ratio:1672/941;min-height:0;max-height:none}
   .fx-wipe .sx-img{inset:0}
   .fx-wipe .sx-copy{padding:6.2vw 9.375vw 6.43vw;gap:1.5625vw}
@@ -740,6 +740,14 @@ html.motion .sx-hero:not(.sx-anim) .sx-img,html.motion .sx-hero:not(.sx-anim) .s
   .fx-wipe .sx-back{top:2.2vw;bottom:auto;left:auto;right:9.375vw}
 }
 
+
+/* 9 Dec (Neal): above 1280 the eyebrow, buttons and back link grow with the hero too (UHNW excluded, as before) */
+@media (min-width:1281px){
+  .sx-hero:not(.fx-iris:not(.sx-right)) .eyebrow{font-size:1.016vw}
+  .sx-hero:not(.fx-iris:not(.sx-right)) .btn{font-size:.9375vw;height:3.281vw;padding:0 1.719vw}
+  .sx-hero:not(.fx-iris:not(.sx-right)) .sx-ctas{gap:1.25vw}
+  .sx-hero:not(.fx-iris:not(.sx-right)) .sx-back{font-size:.9375vw}
+}
 
 </style>
 <style>
@@ -1105,7 +1113,7 @@ addEventListener('scroll',()=>{const c=document.querySelector('.scroll-cue'); if
   function hold(sec) {
     if (reduce) return;
     const lim = innerHeight * 0.88;
-    sec.querySelectorAll(ANIM).forEach(el => { if (el.getBoundingClientRect().top > lim) { el.classList.add('hold'); eio.observe(el); } });
+    sec.querySelectorAll(ANIM).forEach(el => { if (el.getBoundingClientRect().top > lim && !el.closest('[data-nohold]')) { el.classList.add('hold'); eio.observe(el); } });
   }
   /* 3 Dec: a very tall section (stacked cards on a phone) can never show a quarter of itself on screen,
      so it arrives once it fills about a third of the screen; shorter sections still wait for a quarter */
