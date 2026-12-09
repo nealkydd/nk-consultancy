@@ -16,7 +16,7 @@
 <title>Specialist Support for High-Pressure Worlds · Tracey Jones</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Lato:ital,wght@0,400;0,700;1,400&family=Allura&display=swap" rel="stylesheet">
 <style>
 /* Tracey Jones Academy · Home motion prototype (draft)
    Colours: approved V2 palette + the planning navy/gold used by the header and hero in Figma. */
@@ -69,7 +69,11 @@ a{color:inherit;text-decoration:none}
 .login{font:400 15px/1.2 var(--sans);color:var(--pearl)}
 
 /* ---------- 01 hero ---------- */
-.hero-track{height:calc(170vh);position:relative}
+/* Pinned hero (8 Dec 2026): the track is the hero plus 70% of a screen of scroll room for the hero motion
+   (title lifts, window slides away, horizon widens). The room is reserved only while that motion runs (html.motion:
+   scripts on, motion allowed), so static views, reduced motion and ?capture have no empty band under the hero. */
+.hero-track{height:auto;position:relative}
+html.motion .hero-track{height:calc(170vh)}
 .hero{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));min-height:620px;overflow:hidden;background:var(--plan-navy)}
 .land{position:absolute;inset:0;will-change:transform;transform-origin:50% 62%}
 .land img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%}
@@ -336,6 +340,13 @@ a{color:inherit;text-decoration:none}
 .motion .meet.in .meet-copy .body.bronze{transition-delay:2.7s}
 .motion .meet.in .meet-copy .btn.r{transition-delay:3.4s}
 @media (prefers-reduced-motion: reduce){.motion .meet .meet-copy .body{clip-path:none!important}}
+
+/* Capture view (8 Dec 2026): open Home with ?capture for full-page screenshots and Figma captures. The page shows its
+   settled design at once: hero unpinned (no scroll room), every section revealed, nothing mid-animation, no scroll cue
+   or replay button. Normal visits never get html.capture, so the live page is unchanged. */
+html.capture *,html.capture *::before,html.capture *::after{transition:none!important;animation-delay:0s!important;animation-duration:0s!important;animation-iteration-count:1!important;animation-fill-mode:both!important}
+html.capture .site-header{position:relative!important}
+html.capture .scroll-cue,html.capture .replay{display:none!important}
 
 </style>
 <style>
@@ -686,6 +697,18 @@ body.tj-lock{overflow:hidden}
   .ab-story .pair{grid-template-columns:minmax(0,540px) minmax(0,500px)}
 }
 
+/* 9 Dec 2026 (Neal): header name set in Allura script, brand gold (matches Tracey's gold signature artwork). "ACADEMY" unchanged. */
+.brand-name{font:400 31px/1 'Allura',cursive;letter-spacing:.01em;white-space:nowrap;padding:2px 4px 2px 0;
+  color:var(--plan-gold);background:linear-gradient(100deg,#c9bd88 0%,#a89c62 52%,#928550 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media (max-width:600px){.brand-name{font-size:27px}}
+/* 9 Dec 2026 (Neal): "ACADEMY" under the script name in white */
+.brand-sub{color:var(--pearl)}
+/* 9 Dec 2026 (Neal): footer name in the same Allura script and gold as the header */
+.site-footer .f-name{font:400 52px/1.1 'Allura',cursive!important;letter-spacing:.01em;padding-right:6px;
+  color:var(--plan-gold)!important;background:linear-gradient(100deg,#c9bd88 0%,#a89c62 52%,#928550 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* 9 Dec 2026 (Neal): footer "ACADEMY" in white with the same wide spacing as the header, tucked up under the script name */
+.site-footer .f-academy{color:var(--pearl)!important;font:700 13px/1.4 var(--sans);letter-spacing:.5em;margin:6px 0 22px}
+
 </style>
 <!-- seo:start -->
 <meta name="description" content="Specialist mind management support for elite athletes, UHNW families, politicians, veterans, yacht crew, performers, educators and senior leaders.">
@@ -716,8 +739,8 @@ if(h===H){try{localStorage.setItem('tja-ok',H)}catch(_){}r.classList.remove('tja
   <nav class="main-nav" aria-label="Main">
     <a href="1_Tracey_Jones_Home.html" data-nav="home">Home</a>
     <a href="3_Tracey_Jones_Specialist_Support.html" data-nav="spec" class="is-current" aria-current="page">Specialist<br>support</a>
-    <a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#leadership" data-nav="lead">Leadership &amp;<br>team development</a>
-    <a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#work" data-nav="coach">Transformational<br>coaching</a>
+    <a href="2_Tracey_Jones_Leadership_Team_Development.html" data-nav="lead">Leadership &amp;<br>team development</a>
+    <a href="2_Tracey_Jones_Transformational_Coaching.html" data-nav="coach">Transformational<br>coaching</a>
     <a href="7_Digital_Learning_PGP.html" data-nav="dl">Digital<br>learning</a>
     <a href="9_Success_Stories.html" data-nav="ss">Success<br>stories</a>
     <a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#about" data-nav="about">About</a>
@@ -755,12 +778,12 @@ if(h===H){try{localStorage.setItem('tja-ok',H)}catch(_){}r.classList.remove('tja
 <footer class="site-footer">
   <div class="f-brand">
     <p class="f-name">Tracey Jones</p>
-    <p class="f-academy">TRACEY JONES ACADEMY</p>
+    <p class="f-academy">ACADEMY</p>
     <p class="f-line">Everything changes when you learn to lead yourself first.</p>
     <span class="f-div"></span>
     <p class="f-tag">ABOUT · WORK · LEARN</p>
   </div>
-  <nav class="f-col" aria-label="Explore"><p>EXPLORE</p><span class="f-div"></span><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#about">About Tracey</a><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#work">Work with Tracey</a><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#coaching">Transformational Coaching</a><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#leadership">Leadership &amp; Team Development</a><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#transition">Transition Support</a></nav>
+  <nav class="f-col" aria-label="Explore"><p>EXPLORE</p><span class="f-div"></span><a href="2_Tracey_Jones_About_and_Work_with_Tracey.html#about">About Tracey</a><a href="2_Tracey_Jones_Transformational_Coaching.html#work">Work with Tracey</a><a href="2_Tracey_Jones_Transformational_Coaching.html#coaching">Transformational Coaching</a><a href="2_Tracey_Jones_Leadership_Team_Development.html#leadership">Leadership &amp; Team Development</a><a href="2_Tracey_Jones_Transformational_Coaching.html#transition">Transition Support</a></nav>
   <nav class="f-col" aria-label="Specialist support"><p>SPECIALIST SUPPORT</p><span class="f-div"></span><a href="3_Tracey_Jones_Specialist_Support.html">Specialist Overview</a><a href="6_Specialist_UHNW.html">UHNW Individuals &amp; Families</a><a href="6_Specialist_Sport.html">Sport &amp; Elite Athletes</a><a href="6_Specialist_Politics.html">Politics &amp; Public Office</a><a href="6_Specialist_Military.html">Military &amp; Veterans</a><a href="6_Specialist_Maritime.html">Maritime &amp; Yacht Crew</a><a href="6_Specialist_Entertainment.html">Entertainment</a></nav>
   <nav class="f-col" aria-label="Learning and insights"><p>LEARNING &amp; INSIGHTS</p><span class="f-div"></span><a href="7_Digital_Learning_PGP.html">Digital Learning</a><a href="8_Programme_PGP.html">Personal Growth Programme</a><a href="9_Success_Stories.html">Success Stories</a><a href="9_Success_Stories.html#case-studies">Case Studies</a><a href="#">Podcast</a></nav>
   <nav class="f-col" aria-label="Support and contact"><p>SUPPORT &amp; CONTACT</p><span class="f-div"></span><a href="4_Tracey_Jones_Contact.html">Book a Conversation</a><a href="#">Login / My Account</a><a href="#">My Courses</a><a href="#">Basket / Checkout</a><a href="#">Terms · Privacy · Cookies</a><a href="#">Refunds · Complaints</a></nav>
