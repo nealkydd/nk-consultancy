@@ -730,6 +730,8 @@ body.tj-lock{overflow:hidden}
 .offer-box:hover i,.offer-box:focus-visible i{transform:translateX(4px)}
 @media (max-width:900px){.offer-boxes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.offer-box{font-size:19px;padding:18px}}
 @media (max-width:480px){.offer{padding:32px 20px 36px}.offer-boxes{grid-template-columns:1fr;gap:10px}}
+/* trusted-space band: deeper blue vignette from the left, sand lines still showing (15 Dec 2026) */
+.trusted .bg-sand-blue::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(21,32,52,.62) 0%,rgba(21,32,52,.34) 30%,rgba(21,32,52,.08) 58%,rgba(21,32,52,0) 75%)}
 
 </style>
 <!-- seo:start -->
