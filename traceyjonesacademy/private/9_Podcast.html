@@ -16,7 +16,7 @@
 <title>Podcast · Tracey Jones Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;1,400&family=Lato:ital,wght@0,400;0,700;1,400&family=Allura&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Allura&display=swap" rel="stylesheet">
 <style>
 /* Tracey Jones Academy · Home motion prototype (draft)
    Colours: approved V2 palette + the planning navy/gold used by the header and hero in Figma. */
@@ -761,6 +761,10 @@ body.tj-lock{overflow:hidden}
 /* Google Calendar booking page inside BOOK A TIME, once Tracey's address is saved (16 Dec 2026) */
 .tja-gcal{width:100%;max-width:900px;margin:8px auto 0;background:#fff;border-radius:3px;overflow:hidden}
 .tja-gcal.tja-gcal-link{background:none;text-align:center}
+/* Tracey's own styling in body text, brand colours only (16 Dec 2026) */
+.tja-c-gold{color:var(--plan-gold)}
+.tja-c-navy{color:var(--plan-navy)}
+.tja-c-white{color:var(--white)}
 
 </style>
 <!-- seo:start -->
@@ -776,7 +780,7 @@ body.tj-lock{overflow:hidden}
 .pod h1{font:400 46px/1.2 var(--serif);margin:0}
 .pod h2{font:400 26px/1.3 var(--serif);margin:0 0 22px}
 .pod-rule{display:block;width:56px;height:1px;background:var(--plan-gold);margin:28px 0}
-.pod-intro{font:400 18px/1.75 var(--sans);color:var(--slate);margin:0 0 36px;max-width:620px}
+.pod-intro{font:500 28px/1.4 "Cormorant Garamond",Garamond,"Libre Baskerville",serif;color:var(--navy);margin:0 0 36px;max-width:640px}
 .pod-sec{margin-top:84px}
 .pod-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--stone)}
 .pod-ep{display:grid;grid-template-columns:48px 1fr auto auto;gap:22px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--stone)}
@@ -786,7 +790,8 @@ body.tj-lock{overflow:hidden}
 .pod-len{font:400 14px/1 var(--sans);color:var(--mist)}
 .pod-play{font:700 13px/1 var(--sans);letter-spacing:.08em;color:var(--gold-deep);text-decoration:none;white-space:nowrap}
 .pod-play:hover{color:var(--navy)}
-.pod-host{font:400 15px/1.6 var(--sans);color:var(--mist);margin:-14px 0 22px}
+.pod-host{font:italic 400 21px/1.5 "Cormorant Garamond",Garamond,"Libre Baskerville",serif;color:var(--plan-gold);margin:-26px 0 26px}
+@media (max-width:640px){.pod-intro{font-size:23px}.pod-host{font-size:18px;margin-top:-22px}}
 .pod-listen{display:flex;flex-wrap:wrap;gap:12px}
 .pod-listen a{font:700 13px/1 var(--sans);letter-spacing:.06em;color:var(--navy);text-decoration:none;border:1px solid var(--plan-gold);border-radius:8px;padding:14px 20px}
 .pod-listen a:hover{background:var(--plan-gold);color:var(--plan-navy)}
