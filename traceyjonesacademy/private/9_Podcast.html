@@ -815,7 +815,10 @@ body.tj-lock{overflow:hidden}
 .pod-hero-in{position:relative;max-width:1100px;margin:0 auto}
 .pod-hero-t{max-width:600px}
 .pod-hero h1{max-width:12.6em}
-@media (max-width:480px){.pod-hero h1{font-size:26px}}
+.pod-hero .pod-host{font-size:34px;margin-top:-16px}
+@media (max-width:480px){.pod-hero h1{font-size:26px}.pod-hero .pod-host{font-size:26px}}
+/* phones: each player is a short navy bar with just the play button */
+@media (max-width:640px){.pod .mejs-container{width:140px!important;min-width:0!important}.pod .mejs-controls>*:not(.mejs-playpause-button){display:none!important}.pod .mejs-controls{justify-content:flex-start}}
 .pod-hero h1{color:var(--white)}
 .pod-hero .pod-intro{color:var(--white)}
 .pod-hero .pod-host{color:#c9b27c;margin-bottom:0}
