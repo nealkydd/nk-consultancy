@@ -1310,6 +1310,16 @@ body.tj-lock{overflow:hidden}
   .dl-hero .btn{font-size:.9375vw;height:3.281vw;padding:0 1.719vw}
 }
 
+/* Maritime programme: the tide from the Maritime specialist page, a wave of navy and gold rolling back off the yacht (17 Dec 2026) */
+.dl-tide-fx{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;display:none}
+.dl-tide .dl-hero-copy{z-index:2}
+.dl-tide.is-entering .dl-tide-fx{display:block}
+.dl-tide-fx b{position:absolute;left:-10%;right:-10%;top:-20%;height:140%;background:var(--navy);border-radius:0 0 50% 50% / 0 0 14% 14%;animation:dlTide 1.9s cubic-bezier(.75,0,.25,1) .25s both}
+.dl-tide-fx b+b{background:var(--plan-gold);opacity:.9;height:142%;animation-delay:.05s}
+.dl-tide.is-entering .dl-hero-photo{animation:dlTideImg 3.2s var(--ease-soft) .4s both}
+@keyframes dlTide{from{transform:none}to{transform:translateY(-120%)}}
+@keyframes dlTideImg{from{transform:scale(1.1)}to{transform:none}}
+
 </style>
 <!-- seo:start -->
 <meta name="description" content="An online life skills programme helping young adults aged 16 to 24 understand their triggers, language and behaviour, and build independence.">
