@@ -29,6 +29,10 @@
   --ease:cubic-bezier(.22,.61,.36,1); --ease-soft:cubic-bezier(.4,0,.2,1);
   --header-h:81px;
 }
+/* Headings take their section's colour (white on navy), as in the design. On the live site this also
+   overrides the old theme's dark-grey heading colour (17 Dec 2026). */
+h1,h2,h3,h4,h5,h6{color:inherit}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--plan-navy);background:var(--pearl);-webkit-font-smoothing:antialiased}
